@@ -1,0 +1,189 @@
+{
+  "suite": "V1.4 Open-source & brand hygiene (offline document coverage)",
+  "skill": "TENOVA Midjourney V9 Director",
+  "date": "2026-12-30",
+  "note": "Document-level checks only (level S). No browser session (B) or real Midjourney generation (G) is executed.",
+  "cases": [
+    {
+      "id": "OS01",
+      "title": "README.md brand header, badges and language switch",
+      "kind": "doc",
+      "file": "README.md",
+      "keywords": [
+        "TENOVA Midjourney V9 Director",
+        "img.shields.io/badge/version-1.4.0",
+        "README.zh-CN.md",
+        "Lock the Identity. Unleash the Art.",
+        "Mochiball"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS02",
+      "title": "README.md core concepts: philosophy, modes, operator",
+      "kind": "doc",
+      "file": "README.md",
+      "keywords": [
+        "Identity Consistency × Aesthetic Freedom",
+        "Mode A",
+        "Mode B",
+        "Mode C",
+        "Operator session",
+        "17 steps"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS03",
+      "title": "README.md ecosystem projects and community contacts",
+      "kind": "doc",
+      "file": "README.md",
+      "keywords": [
+        "omniailab-ai-director",
+        "omniailab-ai-architect",
+        "registered-architect",
+        "discord.gg/vdgTEpXMh3",
+        "threads.com/@mochiballai",
+        "x.com/BinlyYap29649",
+        "yapbinglam@gmail.com",
+        "iMarsPro",
+        "tenova.vorvi.cn",
+        "www.omniailab.cn"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS04",
+      "title": "README.md honest verification status and non-affiliation",
+      "kind": "doc",
+      "file": "README.md",
+      "keywords": [
+        "S — static / offline checks passed",
+        "Not executed",
+        "94/94",
+        "**not** a Midjourney product",
+        "no license"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS05",
+      "title": "README.zh-CN.md brand header, badges and language switch",
+      "kind": "doc",
+      "file": "README.zh-CN.md",
+      "keywords": [
+        "TENOVA Midjourney V9 Director",
+        "README.md",
+        "锁住人物，不锁住艺术",
+        "1.4.0",
+        "Mochiball"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS06",
+      "title": "README.zh-CN.md mirrors all core sections",
+      "kind": "doc",
+      "file": "README.zh-CN.md",
+      "keywords": [
+        "核心创作理念",
+        "人物一致性解决方案",
+        "审美自由度机制",
+        "三种创作模式",
+        "浏览器自动化工作流",
+        "质量验收",
+        "开源协议与版权声明"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS07",
+      "title": "README.zh-CN.md ecosystem projects and community contacts",
+      "kind": "doc",
+      "file": "README.zh-CN.md",
+      "keywords": [
+        "omniailab-ai-director",
+        "omniailab-ai-architect",
+        "discord.gg/vdgTEpXMh3",
+        "threads.com/@mochiballai",
+        "x.com/BinlyYap29649",
+        "yapbinglam@gmail.com",
+        "iMarsPro",
+        "tenova.vorvi.cn",
+        "www.omniailab.cn"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS08",
+      "title": "LICENSE is MIT with the TENOVA x OmniAiLab copyright line",
+      "kind": "doc",
+      "file": "LICENSE",
+      "keywords": [
+        "MIT License",
+        "Copyright (c) 2026 TENOVA",
+        "Mochiball",
+        "tenova.vorvi.cn",
+        "THE SOFTWARE IS PROVIDED \"AS IS\""
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS09",
+      "title": "SOURCE-LICENSE records upstream status, independence and exclusions",
+      "kind": "doc",
+      "file": "SOURCE-LICENSE.md",
+      "keywords": [
+        "pbotsaris/midjourney-skill",
+        "0.015%",
+        "并非 Midjourney 官方产品",
+        "不包含 API Key",
+        "MIT License"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS10",
+      "title": "CONTRIBUTING defines ground rules and local checks",
+      "kind": "doc",
+      "file": "CONTRIBUTING.md",
+      "keywords": [
+        "Ground rules",
+        "Local checks",
+        "Pull request checklist",
+        "No legacy parameters revived",
+        "run_offline_tests.py"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS11",
+      "title": "SKILL.md frontmatter and brand pages (head and footer)",
+      "kind": "doc",
+      "file": "SKILL.md",
+      "keywords": [
+        "name: tenova-midjourney-v9-director",
+        "license: MIT",
+        "TENOVA Midjourney V9 Director · V1.4",
+        "Developer: Mochiball",
+        "tenova.vorvi.cn",
+        "www.omniailab.cn"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "OS12",
+      "title": "INSTALL covers git clone, ZIP, browser-use and self-check",
+      "kind": "doc",
+      "file": "INSTALL.md",
+      "keywords": [
+        "git clone",
+        "tenova-midjourney-v9-director",
+        "browser-use",
+        "validate_skill.py",
+        "run_offline_tests.py"
+      ],
+      "expect_exit": 0
+    }
+  ]
+}

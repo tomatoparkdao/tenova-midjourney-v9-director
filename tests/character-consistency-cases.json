@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "skill": "TENOVA Midjourney V9 Director",
+    "version": "1.1",
+    "suite": "character-consistency",
+    "verified": "2026-12-30",
+    "note": "人物一致性专项（T01–T07、T13–T15）静态规则回归：只校验提示词/参数/文档覆盖，不代表真实出图或网页操作通过。真实生成测试未执行（需用户授权）。"
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "title": "单人物正面特写（身份保持一致）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "keep the exact identity of the person from image 1: square jawline, side-parted short black hair, thick straight eyebrows, straight nose with a rounded tip, early thirties.\nshow them in a tight front-facing close-up portrait, neutral expression, eyes to the lens, plain grey background.\nallow only the framing and background to change.\ndo not change the face shape, hairline, nose or apparent age; no beauty retouching.\n85mm lens, soft frontal key light, natural skin texture with visible pores, realistic catchlights.\n--ar 4:5 --raw"
+    },
+    {
+      "id": "T02",
+      "title": "同人物 45 度特写（只转角度）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "keep the exact identity of the person from image 1: square jawline, side-parted short black hair, thick straight eyebrows, early thirties.\nturn only the head to a 45-degree three-quarter view, shoulders still facing the camera, neutral expression, same framing and plain grey background.\nallow only the viewing angle to change.\ndo not change the face shape, jawline width, hairstyle or apparent age; do not add accessories.\nkeep the same soft frontal key light and color temperature as image 1, 85mm lens, natural skin texture.\n--ar 4:5 --raw"
+    },
+    {
+      "id": "T03",
+      "title": "同人物侧面特写",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "keep the exact identity of the person from image 1: square jawline, short black hair, rounded nose tip, early thirties.\nshow the same person in a side profile close-up facing camera right, neutral expression, eyes looking forward, plain light grey background.\nallow only the head angle to change to a side profile.\ndo not reshape the nose, chin or jaw; do not change hairstyle or add glasses.\nsoft side light matching image 1's shadow softness, 85mm lens, natural skin texture and visible ear detail.\n--ar 4:5 --raw"
+    },
+    {
+      "id": "T04",
+      "title": "同人物全身远景（头身比锁定）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "keep the exact identity of the person from image 2: square jawline, side-parted short black hair, thick straight eyebrows, early thirties.\nuse image 1 for the body, posture and head-to-body ratio: a full-body wide shot of the same person standing naturally in a plain studio, wearing a plain charcoal T-shirt and dark trousers.\nallow only the face and hair to come from image 2; keep the adult head-to-body ratio of image 1, about 7.5 heads tall.\ndo not enlarge the head, do not shorten the legs, do not change the clothing or stance.\nsoft even studio light, 50mm lens at chest height, natural skin and fabric texture.\n--ar 2:3 --raw"
+    },
+    {
+      "id": "T05",
+      "title": "同人物换装（只取服装）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "keep the exact identity, face, hairstyle and body proportions of the person from image 1: square jawline, side-parted short black hair, early thirties.\nchange only the outfit to a charcoal wool suit jacket with a white crew-neck shirt and no tie.\ntake only the garment design from image 2; ignore any face or pose in image 2.\nkeep the pose, head angle and framing of image 1; do not change the face or hair; do not carry over accessories from image 2.\nsoft window light from camera left, natural fabric texture and skin texture, 85mm lens.\n--ar 4:5 --raw"
+    },
+    {
+      "id": "T06",
+      "title": "同人物跨场景（换景不换脸）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "keep the exact identity of the person from image 1: square jawline, side-parted short black hair, thick straight eyebrows, early thirties.\nplace the same person in a busy late-night noodle shop, medium shot at eye level, sitting at a wooden counter and looking slightly off camera, wearing the same worn olive waxed raincoat.\nallow only the scene, action and lighting to change.\ndo not change the face, hairstyle, body proportions or raincoat; do not alter the apparent age.\nwarm tungsten practical from the counter as key light from camera right, cool spill from the street on the left, shallow depth of field, 50mm lens, natural skin texture.\n--ar 3:2 --raw"
+    },
+    {
+      "id": "T07",
+      "title": "同人物日景与夜景（只换时间与光）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "keep the exact identity of the person from image 1: square jawline, side-parted short black hair, thick straight eyebrows, early thirties.\nshow them at night on the same narrow street, chest-up medium shot, calm expression.\nchange only the time of day and lighting.\ndo not change the face, hair, outfit, pose or framing; do not flatten the contrast.\ncool blue ambient night light, warm tungsten practical from a shop window on camera right as key, soft shadow to camera left, subtle cool rim on the hair, natural skin texture and catchlights.\n--ar 4:5 --raw"
+    },
+    {
+      "id": "T13",
+      "title": "连续五个电影镜头（单镜模板静态校验）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "use the person from image 1 as the only identity reference: square jawline, side-parted short black hair, thick straight eyebrows, early thirties.\ncinematic film still, shot S01-02, medium shot, eye level, 50mm lens: the same person stops and glances back over the shoulder holding a black umbrella in a rainy alley at night, wearing the same olive waxed raincoat.\nallow only the shot framing, action and lighting to change per storyboard.\ndo not change the identity, hairstyle or costume state; no text overlays.\nwarm street lamp as back-left rim light, cool blue ambient fill, wet reflections on skin and coat, shallow depth of field, muted teal and amber grade, fine grain.\n--ar 239:100 --raw"
+    },
+    {
+      "id": "T14",
+      "title": "人物比例异常修复",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "keep the exact identity of the person from image 1: square jawline, side-parted short black hair, early thirties.\nfix only the body proportions: match the adult head-to-body ratio of image 1, about 7.5 heads tall, with natural shoulder-to-head width and correct neck length.\nallow only the head, neck and shoulder proportion to be corrected.\ndo not enlarge the head, do not shrink the shoulders, do not change the facial structure, pose, outfit, background or lighting.\nmatch image 1's lens perspective and lighting, natural anatomy and skin texture.\n--raw"
+    },
+    {
+      "id": "T15",
+      "title": "人物身份漂移修复",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "refine only the face toward the identity reference in image 2: square jawline, thick straight eyebrows, straight nose with a rounded tip, early thirties.\nrestore image 2's face shape, jawline width, eye spacing and nose structure.\nkeep image 1's pose, head angle, framing, outfit, background and lighting; allow only facial identity correction.\ndo not change the pose, head size, hairstyle or clothes; do not beautify, do not smooth the skin, do not change the apparent age.\nmatch image 1's light direction and color temperature on the face, neck and hands, natural pores and catchlights.\n--raw"
+    },
+    {
+      "id": "N01",
+      "title": "反例：人物提示词混入 --cref/--cw 必须报错",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 1,
+      "prompt": "keep the exact identity of the person from image 1: square jawline, early thirties.\n--raw --cref https://example.com/face.png --cw 100"
+    },
+    {
+      "id": "N02",
+      "title": "反例：人物编辑提示混入 --oref 必须报错",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 1,
+      "prompt": "keep the same person from image 1 in a new scene.\n--ar 4:5 --oref https://example.com/face.png --ow 300"
+    },
+    {
+      "id": "N03",
+      "title": "反例：Edit 流程混入 --tile 必须报错",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 1,
+      "prompt": "replace only the person in image 1 with the person from image 2, keep pose and light.\n--raw --tile"
+    },
+    {
+      "id": "D01",
+      "title": "模板库覆盖 18 个模板与模块化结构",
+      "kind": "doc",
+      "expect_exit": 0,
+      "file": "templates/cinematic-prompt-templates.md",
+      "keywords": ["## 01 真人身份参考生成", "## 05 人物身份替换", "## 07 人物换装", "## 12 双人物同框", "## 13 三人物同框", "## 14 连续电影分镜", "## 17 身份偏移修复", "## 18 多人物特征混淆修复", "六段模块"]
+    },
+    {
+      "id": "D02",
+      "title": "数字演员资产清单模板字段齐全",
+      "kind": "doc",
+      "expect_exit": 0,
+      "file": "templates/character-asset-manifest.json",
+      "keywords": ["A01", "A02", "A04", "A08", "A12", "approved_by_human", "wardrobe_continuity", "recovery_log"]
+    },
+    {
+      "id": "D03",
+      "title": "影视连续性工作流含十阶段/三闸门/五镜表",
+      "kind": "doc",
+      "expect_exit": 0,
+      "file": "workflows/cinematic-continuity.md",
+      "keywords": ["G1 身份闸", "G2 关键帧闸", "G3 资产闸", "S01-01", "S01-05", "尾帧只做连续性参考"]
+    }
+  ]
+}

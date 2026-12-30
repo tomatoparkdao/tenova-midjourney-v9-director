@@ -1,0 +1,190 @@
+{
+  "suite": "V1.3 Aesthetic Freedom (Identity Consistency x Aesthetic Freedom)",
+  "date": "2026-12-30",
+  "note": "Static/offline rules only (S). No web (B) or real generation (G) evidence. Prompt cases prove rule/parameter legality and over-constraint lint, not visual results.",
+  "cases": [
+    {
+      "id": "F01",
+      "title": "审美自由度机制文档：原则/模式/预算/验收",
+      "kind": "doc",
+      "file": "references/aesthetic-freedom.md",
+      "keywords": [
+        "Identity Consistency × Aesthetic Freedom",
+        "默认不约束",
+        "模式 A",
+        "模式 B",
+        "模式 C",
+        "25–60 词",
+        "只写 `--ar`",
+        "不重生成",
+        "V1.2 → V1.3"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "F02",
+      "title": "SKILL.md：最高原则、三模式、最小参数、审美偏好不重试",
+      "kind": "doc",
+      "file": "SKILL.md",
+      "keywords": [
+        "Identity Consistency × Aesthetic Freedom",
+        "A 自由创作",
+        "B 参考图复现",
+        "C 定向创作",
+        "aesthetic-freedom.md",
+        "最小参数",
+        "审美偏好"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "F03",
+      "title": "文生图工作流：默认模式 A 与最小约束",
+      "kind": "doc",
+      "file": "workflows/text-to-image.md",
+      "keywords": [
+        "模式 A 自由创作",
+        "T0",
+        "只 `--ar`",
+        "最小约束",
+        "25–60 词"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "F04",
+      "title": "提示词模板：T0 自由模板与可选镜头/光块",
+      "kind": "doc",
+      "file": "templates/prompt-templates.md",
+      "keywords": [
+        "T0 自由创作",
+        "模式 A",
+        "默认参数只有 `--ar`",
+        "按需选填"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "F05",
+      "title": "人物验收单：按模式取分，审美不是模板",
+      "kind": "doc",
+      "file": "templates/character-quality-review.md",
+      "keywords": [
+        "按创作模式取分",
+        "模式 A 自由创作",
+        "模式 B 参考图复现",
+        "模式 C 定向创作",
+        "不是固定模板",
+        "不重生成"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "F06",
+      "title": "Operator 工作流：创作模式自动判定、审美不触发修复",
+      "kind": "doc",
+      "file": "workflows/operator-session.md",
+      "keywords": [
+        "创作模式",
+        "自动判创作模式",
+        "审美不是硬失败",
+        "审美偏好不构成修复理由",
+        "17 步",
+        "G0 授权门"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "F07",
+      "title": "人物一致性工作流：默认最小约束、--raw 条件化",
+      "kind": "doc",
+      "file": "workflows/character-consistency.md",
+      "keywords": [
+        "V1.3 审美自由口径",
+        "默认**最小约束**",
+        "漂移或复现时再加",
+        "模式 A 首轮只写 `--ar`"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "F08",
+      "title": "攻略库：V1.3 参数基线覆盖旧条目参数建议",
+      "kind": "doc",
+      "file": "references/character-playbook.md",
+      "keywords": [
+        "0.1 约束预算与参数基线",
+        "默认不写",
+        "以本基线为准",
+        "加强值"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "F09",
+      "title": "模式 A 最小提示词：身份句 + 意图 + 仅 --ar，无过度约束告警",
+      "kind": "prompt",
+      "mode": "edit",
+      "prompt": "a street violinist at dusk, quiet concentration\nkeep the same person as image 1, same apparent age and face structure\n--ar 4:5",
+      "must_include": ["same person as image 1"],
+      "must_not_warn": ["W_OVERSPEC"],
+      "expect_exit": 0
+    },
+    {
+      "id": "F10",
+      "title": "模式 C 定向提示词：只加点名场景与服装，不堆镜头参数",
+      "kind": "prompt",
+      "mode": "image",
+      "prompt": "keep the same person as image 1, same apparent age and face structure\na baker sliding a tray of bread into a wood-fired oven, early morning in a small tiled bakery, flour on the apron\n--ar 4:5",
+      "must_include": ["wood-fired oven"],
+      "must_not_warn": ["W_OVERSPEC"],
+      "expect_exit": 0
+    },
+    {
+      "id": "F11",
+      "title": "过度约束反例：镜头/画质修饰堆叠 + 长 --no 触发告警（不报错）",
+      "kind": "prompt",
+      "mode": "image",
+      "prompt": "masterpiece, 8k, hyperrealistic, 85mm lens, f/1.4, shallow depth of field, three-point lighting, rim light, teal and orange color grade, --ar 4:5 --s 250 --raw --no ugly, deformed, bad hands, extra fingers, watermark",
+      "must_warn": ["W_OVERSPEC", "W_NO_MANY"],
+      "expect_exit": 0
+    },
+    {
+      "id": "F12",
+      "title": "反例：旧人物参数 --cref/--cw 仍被拒绝",
+      "kind": "prompt",
+      "mode": "image",
+      "prompt": "portrait of a woman in a linen shirt --cref https://example.com/a.png --cw 100 --ar 4:5",
+      "expect_exit": 1
+    },
+    {
+      "id": "F13",
+      "title": "反例：--quality/--turbo 仍被拒绝",
+      "kind": "prompt",
+      "mode": "image",
+      "prompt": "portrait of a woman in a linen shirt --quality 2 --turbo --ar 4:5",
+      "expect_exit": 1
+    },
+    {
+      "id": "F14",
+      "title": "模式 B 最小复现指令：只改点名项 + keep，--raw 合法",
+      "kind": "prompt",
+      "mode": "edit",
+      "prompt": "replace only the coat with a wool overcoat, keep the pose, background and lighting from image 1\n--ar 4:5 --raw",
+      "must_include": ["replace only the coat", "keep the pose"],
+      "must_not_warn": ["W_OVERSPEC"],
+      "expect_exit": 0
+    },
+    {
+      "id": "F15",
+      "title": "V9 人物说明：--raw/--s 口径已修订",
+      "kind": "doc",
+      "file": "references/v9-character-consistency.md",
+      "keywords": [
+        "V1.3：默认不写",
+        "默认不动（100）"
+      ],
+      "expect_exit": 0
+    }
+  ]
+}

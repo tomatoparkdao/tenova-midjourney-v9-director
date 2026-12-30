@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "skill": "TENOVA Midjourney V9 Director",
+    "version": "1.1",
+    "suite": "identity-replacement",
+    "verified": "2026-12-30",
+    "note": "人物替换专项（T08–T10 + 反例）静态回归：只校验指令结构、V9 参数与文档覆盖；真实出图与网页操作未执行。"
+  },
+  "cases": [
+    {
+      "id": "T08",
+      "title": "真人身份替换（图一场景 + 图二身份）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "replace only the person in image 1 with the person from image 2.\nkeep everything from image 1 unchanged: aspect ratio and framing, camera angle, lens and perspective, exact pose, head angle and gaze, head-to-body ratio, size in frame, outfit, hair, makeup, accessories, props, background, depth of field and color grade.\nallow only the identity from image 2: square jawline, side-parted short black hair, thick straight eyebrows, straight nose with a rounded tip, early thirties.\ndo not beautify, do not change age, do not enlarge the head, do not redesign clothes, background or lighting.\nrelight the new face to match image 1: key light from camera left at 45 degrees, soft falloff, warm tungsten practicals, gentle fill on the shadow side, cool ambient bounce on the right jaw, consistent skin tone across face, neck and hands, natural pores, realistic catchlights.\n--raw"
+    },
+    {
+      "id": "T09",
+      "title": "保留原图构图与光影（只解锁发型）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "replace only the person in image 1 with the person from image 2, keeping image 1's framing, camera angle, lens, exact pose, head angle, gaze, outfit, props, background, depth of field and color grade.\nthe only other allowed change is the hairstyle: shoulder-length straight black hair with a center part.\nkeep the new person's facial structure and apparent age; do not change head size or gaze.\npreserve image 1's original lighting: same key direction and shadow softness, same contrast ratio, same color temperature, same bounce light and catchlights; do not add a studio look.\n--raw"
+    },
+    {
+      "id": "T10",
+      "title": "古装人物身份替换（仅解锁服装与妆发）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "replace only the person in image 1 with the person from image 2.\nkeep image 1's framing, pose, head angle, gaze, background and depth of field unchanged.\nthe only allowed changes besides identity are the period costume and hair: a slate-blue Ming-style crossed-collar robe of raw silk, hair in a low bun with a jade hairpin, natural period makeup.\nkeep the identity from image 2: oval face, straight eyebrows, rounded nose tip, mid twenties; do not change age or enlarge the head.\nmatch image 1's soft candlelit key from camera left and warm bounce; natural skin texture and fabric weave.\n--ar 4:5 --raw"
+    },
+    {
+      "id": "N01",
+      "title": "反例：替换指令使用 --cref 必须报错",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 1,
+      "prompt": "replace the person in image 1 with the person from image 2, keep pose and light.\n--cref https://example.com/face.png"
+    },
+    {
+      "id": "N02",
+      "title": "反例：替换指令使用 --quality/--turbo 必须报错",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 1,
+      "prompt": "replace the person in image 1 with the person from image 2, keep pose and light.\n--q 2 --turbo --raw"
+    },
+    {
+      "id": "D01",
+      "title": "替换工作流覆盖 22 项保护清单与六类问题",
+      "kind": "doc",
+      "expect_exit": 0,
+      "file": "workflows/face-replacement.md",
+      "keywords": ["默认保护清单（22 项", "贴纸", "曝光不一致", "面部光线过于均匀", "头部比例过大", "五官相似但整体不像本人", "面部角度与原图不一致", "可控与不可保证"]
+    },
+    {
+      "id": "D02",
+      "title": "官方能力矩阵区分 V6/V7 旧参数与 V9 现状",
+      "kind": "doc",
+      "expect_exit": 0,
+      "file": "references/v9-official-capabilities.md",
+      "keywords": ["V8.2 Edit Model", "最多 4 张", "Omni Reference", "仅兼容 V7", "Character Reference", "仅兼容 Midjourney / Niji", "--cw", "--ow", "官方没有承诺什么"]
+    }
+  ]
+}

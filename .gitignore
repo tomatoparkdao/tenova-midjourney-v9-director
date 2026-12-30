@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local build output (release ZIPs are GitHub Release assets, not repo files)
+*.zip
+*.log
+*.tmp
+*.bak
+
+# Secrets and session data — never commit
+.env
+.env.*
+cookies*.json
+*storage-state*.json
+*.har
+.playwright/
+browser-profile/
+
+# Personal creative material — never commit
+character-cards/
+reference-photos/
+private/
+local/

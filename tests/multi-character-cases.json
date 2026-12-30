@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "skill": "TENOVA Midjourney V9 Director",
+    "version": "1.1",
+    "suite": "multi-character",
+    "verified": "2026-12-30",
+    "note": "多人物一致性专项（T11–T12、混淆修复 + 反例）静态回归：只校验指令结构、V9 参数与文档覆盖；真实出图与网页操作未执行。"
+  },
+  "cases": [
+    {
+      "id": "T11",
+      "title": "双人物同框（拼板为唯一身份参考）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "use the two people from image 1's character sheet as the only identity references: the man on the left with a square jawline and short black hair; the woman on the right with an oval face and shoulder-length brown hair.\nplace them side by side in a bright modern office lobby, standing at the same depth, the man on the left in a navy suit and the woman on the right in a cream blazer, both facing the camera with relaxed neutral poses.\nallow only the scene and gentle pose to change; keep each person's own face, hair, body proportions and outfit.\ndo not blend features between people, do not swap faces or clothes, do not add or remove anyone, no physical contact.\nsoft window light from camera left, unified color temperature across both faces, 35mm lens at eye level, natural skin texture, consistent scale and perspective.\n--ar 3:2 --raw"
+    },
+    {
+      "id": "T12",
+      "title": "三人物同框（拼板 + 左右顺序写死）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "use the three people from image 1's character sheet as the only identity references, from left to right: the tall man with a square jawline; the woman with an oval face and low bun; the older man with grey temples and round glasses.\nplace all three side by side in a warm wood-paneled study, standing shoulder to shoulder at the same depth, facing the camera, wearing a navy suit, a cream blazer and a brown cardigan from left to right.\nallow only the scene and gentle pose to change; keep each person's identity, hairstyle and outfit.\ndo not blend or swap features, do not change the left-to-right order, do not add or remove anyone, no overlapping faces or hands.\nunified soft window light from camera left, 35mm lens at eye level, consistent head sizes, natural skin texture.\n--ar 3:2 --raw"
+    },
+    {
+      "id": "T18",
+      "title": "多人物特征混淆修复",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "use image 1's character sheet as the reference for all people, from left to right: the man with a square jawline and short black hair; the woman with an oval face and low bun; the older man with grey temples and round glasses.\nregenerate the group preserving each person's own face and outfit: the first man on the left in a navy suit, the woman in the middle in a cream blazer, the older man on the right in a brown cardigan.\nallow only facial and clothing correction for the mixed-up person.\ndo not blend features between people, do not swap faces, do not swap clothes, do not add or remove anyone; keep everyone's position, pose and the background unchanged.\nmatch the scene's unified window light and color temperature across all faces, consistent sharpness and natural skin texture.\n--ar 3:2 --raw"
+    },
+    {
+      "id": "N01",
+      "title": "反例：多人指令使用 --oref 必须报错",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 1,
+      "prompt": "a group photo of three people from image 1 standing in an office lobby, keep their identities and order.\n--ar 3:2 --oref https://example.com/a.png --oref https://example.com/b.png"
+    },
+    {
+      "id": "N02",
+      "title": "反例：多人指令使用 :: 权重必须报错",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 1,
+      "prompt": "a group photo of the man::2 and the woman::1 standing in a lobby, keep identities.\n--ar 3:2 --raw"
+    },
+    {
+      "id": "D01",
+      "title": "多角色工作流覆盖三条路径与隔离八规则",
+      "kind": "doc",
+      "expect_exit": 0,
+      "file": "workflows/multi-character.md",
+      "keywords": ["身份隔离八条规则", "路径 A：角色拼板法", "路径 B：逐人替换法", "路径 C：双人直出", "T11 双人同框", "T12 三人同框", "特征混淆修复"]
+    },
+    {
+      "id": "D02",
+      "title": "参考图策略覆盖 A–J 十种任务与三种方法",
+      "kind": "doc",
+      "expect_exit": 0,
+      "file": "references/reference-image-strategies.md",
+      "keywords": ["A 单人物面部一致性", "F 身份替换", "G 多人物同框", "J 古装", "M1 单张标准人物参考图", "M2 多张独立人物参考图", "M3 多角度合成 Character Sheet"]
+    }
+  ]
+}

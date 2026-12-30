@@ -1,0 +1,153 @@
+{
+  "_schema": "tenova.character-asset-manifest/v1",
+  "_readme": [
+    "复制为 characters/CHR-XXX/asset-manifest.json 后使用。",
+    "资产码：A01 原始真人母版 / A02 正面特写 / A03 45°特写 / A04 左右侧面 / A05 正面全身 / A06 侧面全身 / A07 背面全身 / A08 三视图 / A09 表情 / A10 服装 / A11 发型 / A12 身份档案。",
+    "只有 approved_by_human = true 且 status = approved 的资产，才能作为后续镜头的参考图。",
+    "母版只升级不覆盖：新版本 v02 另建条目，旧版 status 改 deprecated。",
+    "generation.refs 记录参考资产 ID 与顺序（第 1 张定 AR）；recovery_log 记录漂移修复尝试，不写虚构相似度分数。"
+  ],
+  "character_id": "CHR-LM-001",
+  "project": "示例短剧《雨夜归人》",
+  "asset_root": "assets/",
+  "assets": [
+    {
+      "asset_id": "CHR-LM-001_A01_v01",
+      "code": "A01",
+      "label": "original_real_person_master",
+      "status": "approved",
+      "source": "original_photo",
+      "file": "assets/CHR-LM-001_A01_v01.png",
+      "approved_by_human": true,
+      "approved_date": "2026-12-30",
+      "supersedes": null,
+      "generation": {
+        "tool": "none",
+        "model": "N/A",
+        "refs": [],
+        "prompt_or_instruction": "",
+        "date": null
+      },
+      "notes": "最高身份基准；原件保留，不覆盖。"
+    },
+    {
+      "asset_id": "CHR-LM-001_A02_v01",
+      "code": "A02",
+      "label": "face_front_closeup",
+      "status": "approved",
+      "source": "edited",
+      "file": "assets/CHR-LM-001_A02_v01.png",
+      "approved_by_human": true,
+      "approved_date": "2026-12-30",
+      "supersedes": null,
+      "generation": {
+        "tool": "Midjourney Web",
+        "model": "V9 + V8.2 Edit Model",
+        "refs": ["CHR-LM-001_A01_v01"],
+        "prompt_or_instruction": "clean studio identity portrait of the person from image 1, facing the camera, neutral expression, even soft frontal light, plain light grey background, natural skin texture --ar 4:5 --raw",
+        "date": "2026-12-30"
+      },
+      "notes": "已于 A01 并排核对，六项身份特征通过。"
+    },
+    {
+      "asset_id": "CHR-LM-001_A03_v01",
+      "code": "A03",
+      "label": "face_45_closeup",
+      "status": "pending",
+      "source": "edited",
+      "file": null,
+      "approved_by_human": false,
+      "approved_date": null,
+      "supersedes": null,
+      "generation": {
+        "tool": "Midjourney Web",
+        "model": "V9 + V8.2 Edit Model",
+        "refs": ["CHR-LM-001_A02_v01"],
+        "prompt_or_instruction": "keep the exact identity of the person from image 1, turn only the head to a 45-degree three-quarter view, same lighting and background --ar 4:5 --raw",
+        "date": null
+      },
+      "notes": "生成后须与 A01 对照验收；未批准前不得用于其他镜头。"
+    },
+    {
+      "asset_id": "CHR-LM-001_A05_v01",
+      "code": "A05",
+      "label": "full_body_front",
+      "status": "pending",
+      "source": "edited",
+      "file": null,
+      "approved_by_human": false,
+      "approved_date": null,
+      "supersedes": null,
+      "generation": {
+        "tool": "Midjourney Web",
+        "model": "V9 + V8.2 Edit Model",
+        "refs": ["CHR-LM-001_A02_v01"],
+        "prompt_or_instruction": "full-body front view of the person from image 1, neutral standing pose, same face and hair, plain light grey background, even lighting, match natural adult head-to-body ratio --ar 2:3 --raw",
+        "date": null
+      },
+      "notes": "首图用 A02 时指令必须锁头身比；更稳做法是先用文生图出全身再以 Edit 统一脸。"
+    }
+  ],
+  "wardrobe_continuity": [
+    {
+      "wardrobe_id": "W-LM-001-A",
+      "episode": "E01",
+      "scenes": ["S01-01", "S01-02", "S01-03"],
+      "description": "worn olive waxed raincoat with a corduroy collar, dark trousers, scuffed brown boots",
+      "state": "dry",
+      "ref_asset_ids": ["CHR-LM-001_A10_v01"],
+      "notes": "固定短语逐字复用"
+    },
+    {
+      "wardrobe_id": "W-LM-001-B",
+      "episode": "E01",
+      "scenes": ["S01-04", "S01-05"],
+      "description": "same raincoat, rain-soaked and darkened, wet hair",
+      "state": "soaked",
+      "ref_asset_ids": ["CHR-LM-001_A10_v02"],
+      "notes": "状态变更单独建服装版本"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "S01-01",
+      "kind": "keyframe",
+      "storyboard_row": 1,
+      "refs_in_order": ["CHR-LM-001_A05_v01", "SCENE-RAIN-ALLEY-01"],
+      "mode": "edit",
+      "status": "pending",
+      "review_verdict": null,
+      "notes": "EWS 建立镜头"
+    },
+    {
+      "shot_id": "S01-02",
+      "kind": "keyframe",
+      "storyboard_row": 2,
+      "refs_in_order": ["CHR-LM-001_A02_v01", "SCENE-RAIN-ALLEY-01"],
+      "mode": "edit",
+      "status": "pending",
+      "review_verdict": null,
+      "notes": "MS 回头；待 S01-01 光色参照"
+    }
+  ],
+  "recovery_log": [
+    {
+      "attempt": 1,
+      "shot_or_asset": "CHR-LM-001_A03_v01",
+      "symptom": "示例：下颌变窄、年龄感偏小",
+      "module": "Identity Lock",
+      "action": "refine only the face toward image 2, keep jawline width and early thirties --raw",
+      "result": "pending",
+      "gpu_estimate_minutes": 1.0,
+      "stop_reason": null
+    }
+  ],
+  "change_log": [
+    {
+      "version": "v01",
+      "date": "2026-12-30",
+      "change": "初始化示例清单",
+      "approved_by": null
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "_schema": "tenova.case-log/v1",
+  "_readme": [
+    "案例实验库：每次真实生成任务结束后在项目本地追加一条（本地留档，不上传）。",
+    "本模板只提供 schema 与空数组，不含任何虚构案例；不要预填假数据。",
+    "validation_level 只能填 S（静态）/ B（网页操作）/ G（真实生成视觉验收）；未做的等级不要写。",
+    "acceptance 只能填 pass / reject / pending_human；看不了图一律 pending_human，不得写 pass。",
+    "rule: 只有同一攻略在 2 个不同任务的 G 验证均通过，才可把攻略标为 prioritized；一次成功不升格。",
+    "never: 不得用生成图覆盖原始真人身份母版（A01）；不得在日志中存账号凭据/Cookie。",
+    "本文件是工作流资产，不是 Midjourney 官方功能。"
+  ],
+  "sessions": [
+    {
+      "session_id": "OP-YYYYMMDD-001",
+      "date": "YYYY-MM-DD",
+      "task_type": "text_to_image | identity_replacement | costume_change | scene_change | multi_character | continuity_shot | lighting_fix | ratio_fix | drift_recovery | video",
+      "operator_mode": "A_manual_assist | B_operator_authorized",
+      "character_id": "CHR-___-___",
+      "playbook_id": "P00",
+      "reference_strategy": {
+        "slots": [
+          {"slot": "R1", "asset_id": "", "role": "Identity | Composition | Style | Lighting | Costume | Continuity"},
+          {"slot": "R2", "asset_id": "", "role": ""}
+        ],
+        "why_these": "",
+        "not_used": ""
+      },
+      "prompt": "",
+      "parameters": {"ar": "", "raw": true, "s": null, "hd": false, "thinking": false, "other": ""},
+      "submissions": [
+        {"n": 1, "cost_gpu_min_est": 0, "result": "pass | reject | pending_human", "hard_fail": "", "score": null, "notes": ""}
+      ],
+      "failure_causes": [],
+      "fix_actions": [],
+      "acceptance": "pending_human",
+      "validation_level": "S",
+      "outputs": [{"path": "", "seed": "", "job_id": "", "kept": false}],
+      "lesson": "",
+      "avoid_rule": "",
+      "user_confirmed": false
+    }
+  ],
+  "playbook_stats": [
+    {"playbook_id": "P00", "S_pass": 0, "B_pass": 0, "G_pass": 0, "distinct_tasks_g_pass": 0, "prioritized": false}
+  ]
+}

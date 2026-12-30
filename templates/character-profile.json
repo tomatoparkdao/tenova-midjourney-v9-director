@@ -1,0 +1,92 @@
+{
+  "_schema": "tenova.character-profile/v1",
+  "_readme": [
+    "复制本文件为 characters/CHR-XXX/character-profile.json 后填写；不要删除字段，未知项填 null。",
+    "identity_locked 是不可随意改变的身份属性；mutable 是可按剧情改变的造型属性。",
+    "identity_anchors.en 为英文短语（3–5 个），生成时逐字复制；不要改写同义词。",
+    "原始真人照片（A01）是最高身份基准；未经人工确认，不得用 AI 生成图替换 identity_master。",
+    "本模板是本技能工作流资产，不是 Midjourney 官方功能。"
+  ],
+  "character_id": "CHR-LM-001",
+  "display_name": "林默（示例）",
+  "project": "示例短剧《雨夜归人》",
+  "status": "draft",
+  "source_type": "real_person",
+  "rights_confirmed": false,
+  "rights_note": "真实人物须本人或授权使用；填 true 前先确认授权",
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "identity_master": {
+    "asset_id": "CHR-LM-001_A01_v01",
+    "type": "original_photo",
+    "file": "assets/CHR-LM-001_A01_v01.png",
+    "approved_by_human": false,
+    "approved_date": null,
+    "frozen": false,
+    "notes": "原始清晰正脸照片；最高身份基准。确认为母版后冻结，不覆盖。"
+  },
+  "identity_anchors": {
+    "en": [
+      "square jawline",
+      "side-parted short black hair",
+      "thick straight eyebrows",
+      "straight nose with a rounded tip",
+      "in his early thirties"
+    ],
+    "zh": [
+      "方下颌",
+      "偏分黑色短发",
+      "浓而平直的眉",
+      "直鼻、鼻头圆",
+      "三十出头"
+    ]
+  },
+  "identity_locked": {
+    "apparent_age_range": "early thirties",
+    "face_shape_and_bone_structure": "square jawline, medium-wide cheekbones, rounded chin",
+    "eyes": "narrow almond eyes, slight upward outer corners, dark brown iris",
+    "nose": "straight nose, rounded tip, medium nostril width",
+    "mouth": "medium-full lips, defined cupid's bow",
+    "hairline": "straight hairline, side part on his left",
+    "skin_tone_and_texture": "warm medium skin tone, visible pores, light stubble",
+    "body_and_head_body_ratio": "athletic build, broad shoulders, about 7.5 heads tall",
+    "identifiable_marks": "small mole below the right eye (supporting only, not primary identity)",
+    "fixed_accessories": []
+  },
+  "mutable": {
+    "wardrobe_default": "worn olive waxed raincoat with a corduroy collar",
+    "wardrobe_variants": [
+      "W-LM-001-A: worn olive waxed raincoat with a corduroy collar",
+      "W-LM-001-B: same raincoat, rain-soaked and darkened"
+    ],
+    "makeup": "natural, no visible makeup",
+    "expression": "neutral / tense / quiet grief",
+    "pose_and_scene": "free per shot",
+    "lighting": "must match the shot scene; do not copy flat studio light from the master",
+    "hairstyle_changes": "not allowed unless a new approved master version is created"
+  },
+  "prohibitions": [
+    "do not make the person younger or older than the stated apparent age",
+    "do not beautify into an influencer face or smooth the skin",
+    "do not enlarge the head or change the jawline width",
+    "do not change hairline, hairstyle or outfit unless explicitly requested",
+    "do not replace the original real-person master with an AI-generated image without human approval"
+  ],
+  "default_generation": {
+    "model": "V9 (default)",
+    "edit_model": "V8.2 Edit Model for all edits / reference generation",
+    "raw": true,
+    "stylize": 80,
+    "aspect_ratio_default": "4:5",
+    "negative_terms": ["glasses", "hat"]
+  },
+  "notes": "示例档案，仅演示字段；请替换为实际人物信息。",
+  "change_log": [
+    {
+      "version": "v01",
+      "date": "2026-12-30",
+      "change": "建档（示例）",
+      "approved_by": null
+    }
+  ]
+}

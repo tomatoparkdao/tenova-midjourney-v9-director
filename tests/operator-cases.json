@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "skill": "TENOVA Midjourney V9 Director",
+    "version": "1.2",
+    "suite": "operator",
+    "verified": "2026-12-30",
+    "note": "Operator 增量静态回归（V1.2）：校验攻略库字段完整性、通卡解析规则、17 步与闸门文档覆盖、六类参考图角色、平台合规措辞与提示词反例。真实网页操作与真实出图未执行。"
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "title": "攻略库 13 字段与 P01–P16 条目",
+      "kind": "doc",
+      "file": "references/character-playbook.md",
+      "keywords": [
+        "适用任务", "触发条件", "所需参考图", "参考图选择及排序", "功能选择", "网页操作步骤",
+        "英文提示词模板", "参数选择依据", "常见失败表现", "定向修复", "视觉验收标准", "来源", "验证状态",
+        "## P01｜", "## P07｜", "## P12｜", "## P16｜", "S 静态验证", "未执行"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "O02",
+      "title": "通卡解析：类型 T1–T7、无损裁切、AI 通卡限制",
+      "kind": "doc",
+      "file": "references/character-card-parsing.md",
+      "keywords": [
+        "T1 单张真人照片", "T3 人物三视图", "T6 标准服装设定图", "只裁不缩", "保留原始通卡",
+        "不得拉伸", "AI 生成通卡", "12 项身份属性", "通卡 → 任务选图矩阵", "待人工"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "O03",
+      "title": "Operator 17 步：授权门、提交前确认、停止条件、降级",
+      "kind": "doc",
+      "file": "workflows/operator-session.md",
+      "keywords": [
+        "17 步", "G0 授权门", "检查当前模型版本", "读取人物通卡", "制定参考图使用方案",
+        "提交前确认", "保存合格图片", "输出创作结果", "停止条件", "降级", "待人工", "case-log.json"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "O04",
+      "title": "参考图六类角色分离与映射",
+      "kind": "doc",
+      "file": "references/reference-image-strategies.md",
+      "keywords": [
+        "Identity Reference", "Composition Reference", "Style Reference", "Lighting Reference",
+        "Costume Reference", "Continuity Reference", "不是 Midjourney 官方的 6 个上传入口",
+        "不用于锁人物身份", "一图一职责"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "O05",
+      "title": "平台合规：ToS 如实、授权门、红线与降级",
+      "kind": "doc",
+      "file": "references/platform-compliance.md",
+      "keywords": [
+        "ToS 第 1 条", "本技能不声称官方允许自动化", "验证码", "不批量", "Cookie",
+        "提交前确认", "降级", "风险自担", "G0"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "O06",
+      "title": "网页手册：Operator 语义动作映射",
+      "kind": "doc",
+      "file": "workflows/web-operation.md",
+      "keywords": [
+        "Operator 自主操作映射", "选择模型版本", "设置宽高比", "设置 Raw", "设置 Thinking",
+        "上传人物参考图", "设置 Edit 参考图", "设置 Inspiration Images", "设置 Style Reference",
+        "提交提示词", "查看生成结果", "局部修改", "保存合格图片"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "O07",
+      "title": "WorkBuddy 与 Codex 适配说明",
+      "kind": "doc",
+      "file": "docs/OPERATOR-ADAPTER.md",
+      "keywords": [
+        "WorkBuddy", "Codex", "browser-use", "人在环", "DOM 语义", "不新增", "降级",
+        "待人工", "能力自检"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "O08",
+      "title": "Operator 任务单：授权、预算、确认留档",
+      "kind": "doc",
+      "file": "templates/operator-task-brief.md",
+      "keywords": [
+        "G0 授权门", "提交生成任务", "预算", "停止条件", "用户确认", "ToS", "GPU 分钟", "不得打开"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "O09",
+      "title": "通卡解析单：属性、裁切派生、权利确认",
+      "kind": "doc",
+      "file": "templates/character-card-intake.md",
+      "keywords": [
+        "身份解析", "无损裁切", "裁切派生清单", "质量门槛", "权利确认", "待人工", "母版建议"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "O10",
+      "title": "Operator 替换指令（合法 V9）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "replace only the person in image 1 with the person from image 2.\nkeep image 1 unchanged: framing, aspect ratio, camera angle, lens perspective, exact pose, head angle and gaze, head-to-body ratio, outfit, hair, background and depth of field.\nidentity from image 2: oval face, straight eyebrows, rounded nose tip, mid twenties.\nmatch image 1 lighting: soft key from camera left, gentle fill, warm practicals, cool bounce on the right jaw, natural skin texture.\ndo not beautify, do not change age, do not enlarge the head.\n--raw --ar 4:5 --s 80"
+    },
+    {
+      "id": "O11",
+      "title": "Operator 换装指令（合法 V9）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "change only the outfit to the garment in image 2.\nkeep the face, hair, apparent age, head-to-body ratio, pose and background from image 1.\ntake only the garment from image 2; ignore its model and pose.\ntailored charcoal wool coat, notch lapels, matte horn buttons.\nkeep image 1 lighting and color temperature.\n--raw --ar 2:3 --s 70"
+    },
+    {
+      "id": "O12",
+      "title": "反例：旧人物参数 --cref/--cw 必须被拒",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 1,
+      "prompt": "keep the same person as image 1\n--raw --cref https://x/y.png --cw 80"
+    },
+    {
+      "id": "O13",
+      "title": "反例：Edit 指令混入 --tile 必须被拒",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 1,
+      "prompt": "replace the jacket, keep the face and pose\n--raw --tile x --ar 3:2"
+    },
+    {
+      "id": "O14",
+      "title": "反例：旧参数 --quality 与 --turbo 必须被拒",
+      "kind": "prompt",
+      "mode": "auto",
+      "expect_exit": 1,
+      "prompt": "cinematic portrait, soft window light, 85mm lens\n--ar 4:5 --quality 2 --turbo"
+    }
+  ]
+}

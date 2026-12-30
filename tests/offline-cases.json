@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "skill": "TENOVA Midjourney V9 Director",
+    "version": "1.0",
+    "verified": "2026-12-30",
+    "note": "离线规则回归用例：只校验提示词文本/参数/文档覆盖，不代表真实出图效果。真实网页与生成测试见 regression-report.md 第 3 节（未执行）。"
+  },
+  "cases": [
+    {
+      "id": "01",
+      "title": "V9 基础文生图",
+      "kind": "prompt",
+      "mode": "image",
+      "expect_exit": 0,
+      "prompt": "a quiet independent bookshop at dawn, tall wooden shelves, a ladder leaning on the fiction wall,\nwarm tungsten lamps glowing against cool blue window light, dust motes in the light beams,\n35mm lens at eye level, shallow depth of field, muted amber and deep teal palette\n--ar 3:2 --s 150 --raw"
+    },
+    {
+      "id": "02",
+      "title": "专业商业人像",
+      "kind": "prompt",
+      "mode": "image",
+      "expect_exit": 0,
+      "prompt": "editorial studio portrait of a woman in her early thirties, calm confident expression, wearing a tailored charcoal wool blazer,\nturned three-quarters to the camera, large octabox key light at 45 degrees camera left, subtle reflector fill,\nhair light from behind, neutral warm grey seamless backdrop, 85mm lens at f/2,\nnatural skin texture with visible pores\n--ar 4:5 --s 100 --raw --hd"
+    },
+    {
+      "id": "03",
+      "title": "电影级人物摄影",
+      "kind": "prompt",
+      "mode": "image",
+      "expect_exit": 0,
+      "prompt": "cinematic still of a night-shift noodle vendor in a narrow Shanghai alley, steam rising from a huge pot,\nneon signs reflecting in puddles, warm practical light on his face, cool magenta rim light on his shoulders,\n35mm anamorphic lens, shallow focus, muted teal and amber grade, fine 35mm grain\n--ar 239:100 --s 180"
+    },
+    {
+      "id": "04",
+      "title": "双参考图人物替换",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "replace the person in image 1 with the person from image 2. Keep image 1's exact pose, framing, camera angle, outfit, background and aspect ratio. Match image 1's lighting on the new face. Natural skin texture, realistic catchlights. --raw"
+    },
+    {
+      "id": "05",
+      "title": "三人合影人物一致性",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "a group photo of the three people from image 1 standing in a bright modern office lobby, keep their identities and left-to-right order, consistent soft window light on all three faces, natural skin texture --ar 3:2 --raw"
+    },
+    {
+      "id": "06",
+      "title": "保留原图姿势",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "keep the exact pose and gesture from image 1, replace only the face with the person from image 2, keep the jacket, background and camera angle unchanged --raw"
+    },
+    {
+      "id": "07",
+      "title": "保留原图服装",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "replace the person in image 1 with the person from image 2, keep image 1's outfit, fabric and accessories exactly, match the scene lighting on the new face --raw"
+    },
+    {
+      "id": "08",
+      "title": "保留原图背景",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "replace the person in image 1 with the person from image 2, keep the entire background, props and depth of field unchanged, blend the new subject with the existing backlight --raw"
+    },
+    {
+      "id": "09",
+      "title": "修正头身比例",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "fix the head-to-body ratio to natural adult proportions, roughly 1:7.5 head to height, keep the face identity from image 2 and the pose and outfit from image 1 --raw"
+    },
+    {
+      "id": "10",
+      "title": "修正面部光影",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "relight the face to match the scene: key light from camera left at 45 degrees, soft falloff, warm tungsten practicals, gentle fill on the shadow side, consistent skin tone across face, neck and hands --raw"
+    },
+    {
+      "id": "11",
+      "title": "去除过度磨皮感",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "keep natural skin texture with visible pores and subtle imperfections, remove the airbrushed plastic look, keep the face identity and lighting unchanged --raw"
+    },
+    {
+      "id": "12",
+      "title": "古装人物创作",
+      "kind": "prompt",
+      "mode": "image",
+      "expect_exit": 0,
+      "prompt": "a young scholar of the Song dynasty standing in a courtyard of white walls and grey tiles,\nwearing a pale celadon round-collar robe of raw silk with a black gauze cap, holding a folded paper fan,\nsoft north window light, low contrast, warm paper tones, faint smoke haze diffusing the backlight,\n85mm lens, three-quarter view, natural skin texture\n--ar 2:3 --s 140 --no modern objects, plastic, electric wires"
+    },
+    {
+      "id": "13",
+      "title": "餐饮商业摄影",
+      "kind": "prompt",
+      "mode": "image",
+      "expect_exit": 0,
+      "prompt": "45-degree shot of a steaming bowl of braised beef noodles on a dark walnut table,\nglossy amber broth, tender beef slices, fresh scallions, chili oil sheen, steam lit by side-backlight,\nceramic spoon and chopsticks on a rest, 100mm macro lens, shallow depth of field,\ndark moody background, appetizing warm tones\n--ar 4:5 --s 120 --raw"
+    },
+    {
+      "id": "14",
+      "title": "建筑及室内空间摄影",
+      "kind": "prompt",
+      "mode": "image",
+      "expect_exit": 0,
+      "prompt": "sunlit living room with floor-to-ceiling windows, natural daylight from the left casting soft window-frame shadows on the oak floor,\nwarm off-white plaster walls, boucle sofa, travertine coffee table, sheer linen curtain diffusing light,\n24mm tilt-shift lens, eye level, two-point perspective, vertical lines perfectly straight, deep focus\n--ar 3:2 --s 100 --raw --hd"
+    },
+    {
+      "id": "15",
+      "title": "电影分镜设计",
+      "kind": "prompt",
+      "mode": "image",
+      "expect_exit": 0,
+      "prompt": "cinematic film still, medium shot, eye level, 50mm lens,\na worn-out courier in a wet olive raincoat stops and glances back over his shoulder, holding a black umbrella,\nrain streaks lit by a warm street lamp, backlit rim on the umbrella and hair, cool blue environment,\nsubject on the left third looking into negative space on the right, 35mm film grain, muted teal and amber grade\n--ar 239:100 --s 180"
+    },
+    {
+      "id": "16",
+      "title": "V9 参数兼容性检查（旧参数应被拒绝）",
+      "kind": "prompt",
+      "mode": "image",
+      "expect_exit": 1,
+      "prompt": "portrait of a chef in a kitchen, warm light --ar 4:5 --cref https://example.com/face.png --cw 80 --q 2 --oref https://example.com/face.png --ow 200 --turbo"
+    },
+    {
+      "id": "17a",
+      "title": "旧版提示词迁移（迁移后应通过）",
+      "kind": "prompt",
+      "mode": "image",
+      "expect_exit": 0,
+      "prompt": "portrait of a chef in a kitchen, warm tungsten light, 85mm lens, natural skin texture\n--ar 4:5 --s 100 --hd --raw --no text, watermark"
+    },
+    {
+      "id": "17b",
+      "title": "旧版提示词迁移（未迁移的 :: 权重应被拒绝）",
+      "kind": "prompt",
+      "mode": "image",
+      "expect_exit": 1,
+      "prompt": "chef::2 kitchen::1 warm light --ar 4:5 --quality 2"
+    },
+    {
+      "id": "18a",
+      "title": "Edit Model 工作流（换背景）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 0,
+      "prompt": "replace the background with a quiet rainy street at night, wet asphalt reflections, cool blue ambience. Keep the subject and the warm key light direction on the face unchanged; add matching cool rim light. --raw"
+    },
+    {
+      "id": "18b",
+      "title": "Edit Model 工作流（--tile 不兼容应被拒绝）",
+      "kind": "prompt",
+      "mode": "edit",
+      "expect_exit": 1,
+      "prompt": "make this image a seamless wallpaper pattern --tile --raw"
+    },
+    {
+      "id": "19",
+      "title": "新版网页按钮识别（文档覆盖检查）",
+      "kind": "doc",
+      "file": "workflows/web-operation.md",
+      "keywords": ["Create", "Imagine Bar", "Image", "Attachments", "Settings", "Live Preview", "Styles",
+                   "Personalization", "Inspiration Images", "Edit Model", "Select", "Reframe", "Add",
+                   "Vary", "Rerun", "Upscale", "Animate", "Organize", "保存与归档"],
+      "expect_exit": 0
+    },
+    {
+      "id": "20a",
+      "title": "高清放大及图生视频工作流（视频提示）",
+      "kind": "prompt",
+      "mode": "video",
+      "expect_exit": 0,
+      "prompt": "camera slowly pushes in toward the bowl as steam rises and the broth glistens --motion low --raw --bs 1"
+    },
+    {
+      "id": "20b",
+      "title": "图生视频（图片参数混入视频应被拒绝）",
+      "kind": "prompt",
+      "mode": "video",
+      "expect_exit": 1,
+      "prompt": "camera slowly pushes in --motion low --ar 16:9 --s 150 --raw"
+    }
+  ]
+}
